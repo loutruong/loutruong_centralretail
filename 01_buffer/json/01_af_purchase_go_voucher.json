@@ -28,7 +28,7 @@
 	"af_content_type": "product",
 	"af_payment_type": "PaymentType.cod",
 	"af_currency": "VND",
-	"af_shipping_type": 2, // giao hàng, lấy tại cửa hàng
+	"af_shipping_type": 2,
 	"af_revenue": 501000,
 	"af_quantity": [1, 1],
 	"af_point": 0
