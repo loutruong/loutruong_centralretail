@@ -1,3 +1,4 @@
+-- SQLBook: Code
 -- Active: 1763694043295@@ora-dwhdb-pri.centralretail.com.vn@1521
 -- dwh.oms_order_header
 -- dwh.oms_stock_item

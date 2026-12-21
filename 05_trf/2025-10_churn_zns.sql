@@ -1,3 +1,4 @@
+-- SQLBook: Code
 -- Active: 1756983137726@@10.250.139.30@5432@bigc_tracking_db
 WITH
 	t_dwd_trn AS (
@@ -65,25 +66,10 @@ FROM
 				WHERE
 					1 = 1
 					AND event_time >= '2025-09-01 00:00:00+07'
-			) AS t2 ON COALESCE(
-				t1.customer_user_id,
-				t1.idfv,
-				t1.advertising_id,
-				t1.appsflyer_id
-			) = COALESCE(
-				t2.customer_user_id,
-				t2.idfv,
-				t2.advertising_id,
-				t2.appsflyer_id
-			)
+			) AS t2 ON COALESCE(t1.customer_user_id, t1.idfv, t1.advertising_id, t1.appsflyer_id) = COALESCE(t2.customer_user_id, t2.idfv, t2.advertising_id, t2.appsflyer_id)
 		WHERE
 			1 = 1
-			AND COALESCE(
-				t2.customer_user_id,
-				t2.idfv,
-				t2.advertising_id,
-				t2.appsflyer_id
-			) IS NULL
+			AND COALESCE(t2.customer_user_id, t2.idfv, t2.advertising_id, t2.appsflyer_id) IS NULL
 	)
 WHERE
 	1 = 1

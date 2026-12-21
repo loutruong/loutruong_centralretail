@@ -1,3 +1,4 @@
+-- SQLBook: Code
 -- Active: 1757065616767@@10.250.139.30@5432@bigc_tracking_db
 SELECT *
 FROM crv_data.loutruong_supplier_perf_di

@@ -1,0 +1,146 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "OMS_ORDER_HEADER",
+        "schemaName": "dwh",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "name": "OMS_ORDER_CUSTOMER",
+        "schemaName": "dwh",
+        "x": 597.47900390625,
+        "y": 282
+      },
+      {
+        "name": "OMS_ORDER_DETAILS",
+        "schemaName": "dwh",
+        "x": 597.47900390625,
+        "y": 1110
+      },
+      {
+        "name": "OMS_ORDER_PAYMENT",
+        "schemaName": "dwh",
+        "x": 597.47900390625,
+        "y": 712
+      },
+      {
+        "name": "OMS_ORDER_DETAILS_DISCOUNT",
+        "schemaName": "dwh",
+        "x": 1191.8369140625,
+        "y": 12
+      },
+      {
+        "name": "OMS_ORDER_TRACKING",
+        "schemaName": "dwh",
+        "x": 597.47900390625,
+        "y": 12
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "ORDERID"
+        ],
+        "firstTableName": "OMS_ORDER_HEADER",
+        "firstSchemaName": "dwh",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ORDERID"
+        ],
+        "secondTableName": "OMS_ORDER_TRACKING",
+        "secondSchemaName": "dwh",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "ORDERID"
+        ],
+        "firstTableName": "OMS_ORDER_HEADER",
+        "firstSchemaName": "dwh",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ORDERID"
+        ],
+        "secondTableName": "OMS_ORDER_CUSTOMER",
+        "secondSchemaName": "dwh",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "ORDERID"
+        ],
+        "firstTableName": "OMS_ORDER_HEADER",
+        "firstSchemaName": "dwh",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ORDERID"
+        ],
+        "secondTableName": "OMS_ORDER_PAYMENT",
+        "secondSchemaName": "dwh",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "ORDERID"
+        ],
+        "firstTableName": "OMS_ORDER_HEADER",
+        "firstSchemaName": "dwh",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ORDERID"
+        ],
+        "secondTableName": "OMS_ORDER_DETAILS",
+        "secondSchemaName": "dwh",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "ORDERID"
+        ],
+        "firstTableName": "OMS_ORDER_DETAILS",
+        "firstSchemaName": "dwh",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "ORDERID"
+        ],
+        "secondTableName": "OMS_ORDER_DETAILS_DISCOUNT",
+        "secondSchemaName": "dwh",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "LINE"
+        ],
+        "firstTableName": "OMS_ORDER_DETAILS",
+        "firstSchemaName": "dwh",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "LINE"
+        ],
+        "secondTableName": "OMS_ORDER_DETAILS_DISCOUNT",
+        "secondSchemaName": "dwh",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

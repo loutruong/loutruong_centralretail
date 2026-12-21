@@ -1,3 +1,4 @@
+-- SQLBook: Code
 with
     t_dwd as (
         select 'non_organic' as table_name, *

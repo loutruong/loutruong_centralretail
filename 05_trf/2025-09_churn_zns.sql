@@ -1,3 +1,4 @@
+-- SQLBook: Code
 -- Active: 1757065616767@@10.250.139.30@5432@bigc_tracking_db
 WITH
 	t_dwd_trn AS (
@@ -67,14 +68,10 @@ SELECT
 FROM
 	(
 		SELECT
-			TO_CHAR(t1.event_time, 'yyyy-mm') AS mm,
-			t1.customer_user_id               AS phone_number,
-			COUNT(
-				DISTINCT (t1.event_value::jsonb ->> 'af_order_id')::DOUBLE PRECISION
-			) AS app_ord_cnt,
-			SUM(
-				(t1.event_value::jsonb ->> 'af_revenue')::DOUBLE PRECISION
-			) AS app_gmv
+			TO_CHAR(t1.event_time, 'yyyy-mm')                                           AS mm,
+			t1.customer_user_id                                                         AS phone_number,
+			COUNT(DISTINCT (t1.event_value::jsonb ->> 'af_order_id')::DOUBLE PRECISION) AS app_ord_cnt,
+			SUM((t1.event_value::jsonb ->> 'af_revenue')::DOUBLE PRECISION)             AS app_gmv
 		FROM
 			(
 				SELECT
