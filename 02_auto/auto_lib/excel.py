@@ -162,6 +162,16 @@ def check_header(ws, columns, aliases, strict):
         log(f"!! {message}")
 
 
+def remove_filter(ws):
+    # on a filtered sheet Excel clears and writes only the VISIBLE rows
+    if not (ws.AutoFilterMode or ws.FilterMode):
+        return
+    ws.AutoFilterMode = False
+    if ws.FilterMode:
+        ws.ShowAllData()
+    log(f"Removed the filter left on sheet '{ws.Name}'.")
+
+
 def clear_sheet(ws):
     used = ws.UsedRange
     last_row = used.Row + used.Rows.Count - 1
@@ -188,6 +198,33 @@ def paste_dataframe(ws, df_clean, chunk_rows):
         log(f"    pasted rows {first_row:,} - {last_row:,}")
     log(f"Successfully pasted {num_rows} rows into sheet '{ws.Name}', starting at A2.")
     return num_rows
+
+
+def verify_paste(xl, ws, df):
+    # control totals: a wrong paste must end as FAILED, never be saved
+    def below_header(col_num):
+        return ws.Range(ws.Cells(2, col_num), ws.Cells(ws.Rows.Count, col_num))
+
+    issues = []
+    expected = int(df.iloc[:, 0].notna().sum())
+    actual = int(xl.WorksheetFunction.CountA(below_header(1)))
+    if actual != expected:
+        issues.append(f"{actual:,} rows in the sheet, expected {expected:,}")
+    numeric = set(df.select_dtypes(include="number").columns)
+    for col_num, col in enumerate(df.columns, start=1):
+        if col not in numeric:
+            continue
+        expected = float(df[col].sum())
+        try:
+            actual = float(xl.WorksheetFunction.Sum(below_header(col_num)))
+        except Exception:
+            issues.append(f"{col} has error values (#N/A...)")
+            continue
+        if abs(actual - expected) > 1e-9 * float(df[col].abs().sum()) + 1e-6:
+            issues.append(f"{col} total is {actual:,.2f}, expected {expected:,.2f}")
+    if issues:
+        raise ValueError(f"Paste check failed in sheet '{ws.Name}', workbook not saved: {'; '.join(issues)}")
+    log(f"Paste check OK: row count and {len(numeric)} column totals match the query.")
 
 
 def still_refreshing(wb):
@@ -247,8 +284,10 @@ def paste_to_sheet(df, job: ExcelJob) -> int:
         check_header(ws, df.columns, job.header_aliases, job.strict_header_check)
 
         set_calculation(xl, XL_CALCULATION_MANUAL)
+        remove_filter(ws)
         clear_sheet(ws)
         rows_processed = paste_dataframe(ws, prepare_data(df), job.paste_chunk_rows)
+        verify_paste(xl, ws, df)
         set_calculation(xl, XL_CALCULATION_AUTOMATIC)
         xl.Calculate()
         log("Recalculated workbook.")

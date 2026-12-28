@@ -1,4 +1,4 @@
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 
 from .log import log
 from .dwh import load_env, init_oracle_client_once, fetch_dataframe
